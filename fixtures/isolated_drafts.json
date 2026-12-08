@@ -1,0 +1,16 @@
+[
+  {
+    "session_code": "DEC-2508A",
+    "reason": "魔数不是 BF02",
+    "hex_preview": "4241443044554d4d59",
+    "isolated_at": "2026-08-01T09:12:00Z",
+    "byte_len": 9
+  },
+  {
+    "session_code": "DEC-2508B",
+    "reason": "声明长度超出缓冲",
+    "hex_preview": "42463032010001000001000020",
+    "isolated_at": "2026-08-02T15:00:00Z",
+    "byte_len": 14
+  }
+]

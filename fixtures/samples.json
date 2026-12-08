@@ -1,0 +1,51 @@
+[
+  {
+    "sample_code": "SMP-VALID-01",
+    "title": "单载荷合法帧",
+    "kind": "valid",
+    "note": "仅含 0x0001 JSON 载荷",
+    "hex_preview": ""
+  },
+  {
+    "sample_code": "SMP-NEST-02",
+    "title": "一层嵌套容器",
+    "kind": "nested",
+    "note": "外层嵌套 0x0002 内层载荷",
+    "hex_preview": ""
+  },
+  {
+    "sample_code": "SMP-DEFL-03",
+    "title": "内层 deflate 包裹",
+    "kind": "deflate",
+    "note": "0x0003 压缩块展开后含载荷",
+    "hex_preview": ""
+  },
+  {
+    "sample_code": "SMP-BADMAGIC",
+    "title": "魔数错误",
+    "kind": "malformed",
+    "note": "首四字节非 BF02",
+    "hex_preview": "42414430010000000001000a7b22746f6f223a22626164227d"
+  },
+  {
+    "sample_code": "SMP-LENLIE",
+    "title": "长度谎称",
+    "kind": "malformed",
+    "note": "声明长度大于剩余字节",
+    "hex_preview": "42463032010001000001000020deadbeef"
+  },
+  {
+    "sample_code": "SMP-TRUNC",
+    "title": "tag 半包截断",
+    "kind": "malformed",
+    "note": "流在长度域中断",
+    "hex_preview": "4246303201000100"
+  },
+  {
+    "sample_code": "SMP-STRESS-07",
+    "title": "字典引用合法样例",
+    "kind": "stress",
+    "note": "0x0004 + 0x0005 组合",
+    "hex_preview": ""
+  }
+]

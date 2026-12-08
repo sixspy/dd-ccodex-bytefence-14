@@ -1,0 +1,25 @@
+services:
+  bytefence:
+    build: .
+    ports:
+      - "14724:14711"
+    environment:
+      BYTEFENCE_DB: /data/bytefence.sqlite
+    volumes:
+      - bytefence-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:14724/api/fence/health')",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  bytefence-data:

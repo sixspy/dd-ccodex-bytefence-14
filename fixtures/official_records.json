@@ -1,0 +1,20 @@
+[
+  {
+    "session_code": "DEC-2508A",
+    "record_id": "REC-SEED-01",
+    "title": "种子载荷·值班登记",
+    "body": "冷启动写入的正式记录，用于正式记录册页对齐",
+    "payload_json": "{\"record_id\":\"REC-SEED-01\",\"title\":\"种子载荷·值班登记\",\"body\":\"冷启动写入\"}",
+    "decoded_at": "2026-08-01T08:05:00Z",
+    "container_version": 1
+  },
+  {
+    "session_code": "DEC-2508B",
+    "record_id": "REC-SEED-02",
+    "title": "流式重放旁证",
+    "body": "第二条种子记录，对应第二路解码会话",
+    "payload_json": "{\"record_id\":\"REC-SEED-02\",\"title\":\"流式重放旁证\",\"body\":\"第二条种子\"}",
+    "decoded_at": "2026-08-02T14:35:00Z",
+    "container_version": 1
+  }
+]

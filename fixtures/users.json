@@ -1,0 +1,16 @@
+[
+  {
+    "username": "fence01",
+    "password": "fence01",
+    "display_name": "甲台值班员",
+    "role_name": "解码值班",
+    "bench_lane": "A"
+  },
+  {
+    "username": "fence02",
+    "password": "fence02",
+    "display_name": "乙台压测员",
+    "role_name": "畸形复核",
+    "bench_lane": "B"
+  }
+]
