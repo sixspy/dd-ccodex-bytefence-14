@@ -18,7 +18,11 @@ from backend.bytefence.db import session
 from backend.bytefence.gates.unknown_version import block_unknown_version
 from backend.bytefence.lookup import Missing
 from backend.bytefence.perf.decode_budget_green import block_budget_green
-from backend.bytefence.persist.decode_journal_wal import recover_journal
+from backend.bytefence.persist.decode_journal_wal import (
+    journal_contend,
+    journal_drill,
+    recover_journal,
+)
 from backend.bytefence.stream.dual_decoder_race import race_dual_decoder
 from backend.bytefence.stream.mid_tag_break import block_mid_tag
 
@@ -42,6 +46,17 @@ class SessionIn(BaseModel):
 class JournalIn(BaseModel):
     session_code: str
     last_block: int = 0
+
+
+class JournalDrillIn(BaseModel):
+    session_code: str
+    confirmed: int = 6
+    reset: bool = True
+
+
+class JournalContendIn(BaseModel):
+    session_code: str
+    workers: int = 8
 
 
 def _finish(fn, *args, **kwargs):
@@ -143,6 +158,27 @@ def journal_route(body: JournalIn, user: dict = Depends(user_dep)):
         recover_journal,
         body.session_code,
         body.last_block,
+        operator=user["display_name"],
+    )
+
+
+@router.post("/persist/decode-journal/drill")
+def journal_drill_route(body: JournalDrillIn, user: dict = Depends(user_dep)):
+    return _finish(
+        journal_drill,
+        body.session_code,
+        confirmed=body.confirmed,
+        reset=body.reset,
+        operator=user["display_name"],
+    )
+
+
+@router.post("/persist/decode-journal/contend")
+def journal_contend_route(body: JournalContendIn, user: dict = Depends(user_dep)):
+    return _finish(
+        journal_contend,
+        body.session_code,
+        workers=body.workers,
         operator=user["display_name"],
     )
 

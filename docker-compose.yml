@@ -14,7 +14,7 @@ services:
           "CMD",
           "python",
           "-c",
-          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:14724/api/fence/health')",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:14711/api/fence/health')",
         ]
       interval: 30s
       timeout: 5s

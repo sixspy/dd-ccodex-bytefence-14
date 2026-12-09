@@ -4,3 +4,13 @@ __pycache__/
 data/
 *.sqlite
 .venv/
+venv/
+**/__pycache__/
+data/*.db
+data/test_*.db
+*.db
+**/*.db
+**/*.bak
+logs/
+evidence/
+tools/*.log

@@ -9,6 +9,7 @@ from backend.bytefence.cut_registry import all_cuts
 from backend.bytefence.db import session
 from backend.bytefence.lookup import Missing
 from backend.bytefence.perf.snapshot import latest_snapshot
+from backend.bytefence.persist.decode_journal_wal import get_journal_state
 from backend.bytefence.records import list_records, record_stats, session_record_summary
 from backend.bytefence.samples import list_decode_sessions, list_samples
 from backend.bytefence.shadow import draft_board, list_drafts
@@ -175,3 +176,8 @@ def decode_preview_raw(body: PreviewIn, _user: dict = Depends(user_dep)):
 @router.get("/perf/snapshot")
 def perf_snapshot(_user: dict = Depends(user_dep)):
     return _read(latest_snapshot)
+
+
+@router.get("/persist/journal/{session_code}")
+def journal_state(session_code: str, _user: dict = Depends(user_dep)):
+    return _read(get_journal_state, session_code)

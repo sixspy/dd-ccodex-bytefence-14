@@ -21,6 +21,13 @@ def bootstrap() -> None:
         count = conn.execute("SELECT COUNT(*) AS c FROM users").fetchone()["c"]
         if int(count) == 0:
             seed_all(conn)
+        # 切口 14：进程拉起即对半截日志执行甲口径恢复（可由 BYTEFENCE_WAL_AUTORECOVER=0 关闭）。
+        try:
+            from backend.bytefence.persist.decode_journal_wal import autorecover_on_boot
+
+            autorecover_on_boot(conn, operator="process-restart")
+        except Exception as exc:  # 恢复附加步骤不得阻止服务拉起
+            print(f"[bytefence-14] startup journal recovery skipped: {exc}")
         conn.commit()
     except Exception:
         conn.rollback()

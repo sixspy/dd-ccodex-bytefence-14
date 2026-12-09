@@ -7,7 +7,8 @@ def list_records(conn, session_code: str | None = None, limit: int = 200) -> lis
     if session_code:
         rows = conn.execute(
             """
-            SELECT id, session_code, record_id, title, body, decoded_at, container_version, official
+            SELECT id, session_code, record_id, title, body, decoded_at, container_version,
+                   official, block_no, journal_seq
             FROM official_records WHERE session_code = ?
             ORDER BY id DESC LIMIT ?
             """,
@@ -16,7 +17,8 @@ def list_records(conn, session_code: str | None = None, limit: int = 200) -> lis
     else:
         rows = conn.execute(
             """
-            SELECT id, session_code, record_id, title, body, decoded_at, container_version, official
+            SELECT id, session_code, record_id, title, body, decoded_at, container_version,
+                   official, block_no, journal_seq
             FROM official_records ORDER BY id DESC LIMIT ?
             """,
             (limit,),

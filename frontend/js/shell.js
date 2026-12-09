@@ -8,6 +8,7 @@ import { OfficialRegistry } from "./official_registry.js";
 import { IsolateDesk } from "./isolate_desk.js";
 import { StabilityBoard } from "./stability_board.js";
 import { PendingStrip } from "./pending_strip.js";
+import { JournalResumePanel } from "./journal_resume.js";
 
 const { createApp } = window.Vue;
 
@@ -26,6 +27,7 @@ if (!window.Vue) {
       IsolateDesk,
       StabilityBoard,
       PendingStrip,
+      JournalResumePanel,
     },
     data() {
       return {
@@ -113,7 +115,9 @@ if (!window.Vue) {
           this.perf = perf;
           this.recordStats = stats;
           if (!this.sessionCode && sessions.length) {
-            this.sessionCode = sessions[0].session_code;
+            // 收工演示优先落到 bytefence-14 会话，五个页面同屏可见该现场。
+            const wal14 = sessions.find((s) => s.session_code === "SMP-WAL-RESUME-14");
+            this.sessionCode = (wal14 || sessions[0]).session_code;
           }
           if (this.sessionCode) {
             await this.loadSession(this.sessionCode);
@@ -209,7 +213,27 @@ if (!window.Vue) {
         this.pendingText = result.ok ? "整包已写入正式册" : `拒写：${result.reason}`;
         await this.loadSession(this.sessionCode);
       },
+      async onJournalChanged() {
+        // WAL 面板动作后，同步刷新正式记录册/隔离台/看板等所有读面。
+        if (this.sessionCode) {
+          await this.loadSession(this.sessionCode);
+        }
+        try {
+          this.perf = await request("/api/fence/perf/snapshot", { token: this.token });
+        } catch (_err) {
+          /* 看板刷新失败不阻塞 */
+        }
+      },
       async fireCut(cut) {
+        // 切口 14 由“解码日志恢复台”面板承载完整甲口径流程（含三面核对与争用）。
+        if (cut.cut === 14) {
+          this.view = "stability";
+          await this.$nextTick();
+          if (this.$refs.journalPanel) {
+            await this.$refs.journalPanel.recover();
+          }
+          return;
+        }
         const path = cut.path;
         const body = buildCutBody(cut.cut, this.sessionCode, this.streamId);
         const needAuth = cut.cut !== 15 || true;
@@ -286,6 +310,13 @@ if (!window.Vue) {
             :board="draftBoard"
           />
           <stability-board v-show="view === 'stability'" :snapshot="perf" />
+          <journal-resume-panel
+            v-show="view === 'stability'"
+            ref="journalPanel"
+            :token="token"
+            :session-code="sessionCode"
+            @changed="onJournalChanged"
+          />
         </main>
         <aside class="cut-dock" v-if="cutList.length">
           <button v-for="c in cutList" :key="c.cut" type="button" @click="fireCut(c)">

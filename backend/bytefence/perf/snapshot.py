@@ -106,6 +106,13 @@ def latest_snapshot(conn) -> dict:
         "peak_heap_kb": 12288,
         "ttfb_ms": 340,
     }
+    # 切口 14：恢复齐套面与三面核对结果挂到内存与稳定看板；失败不影响内存快照本身。
+    try:
+        from backend.bytefence.persist.decode_journal_wal import journal_board_summary
+
+        snap["journal_recovery"] = journal_board_summary(conn)
+    except Exception as exc:  # pragma: no cover - 看板附加面永不让主快照 500
+        snap["journal_recovery"] = {"policy": "A_freeze_monotonic", "sessions": [], "error": str(exc)}
     return snap
 
 

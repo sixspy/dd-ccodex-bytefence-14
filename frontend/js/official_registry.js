@@ -20,9 +20,13 @@ export const OfficialRegistry = {
         <span>通过率 {{ summary.ratio_ok }}%</span>
       </div>
       <table class="registry-table">
-        <thead><tr><th>记录</th><th>会话</th><th>时间</th><th>摘要</th></tr></thead>
+        <thead><tr><th>块号</th><th>记录</th><th>会话</th><th>时间</th><th>摘要</th></tr></thead>
         <tbody>
           <tr v-for="r in records" :key="r.id">
+            <td class="num">
+              <span v-if="r.block_no != null" class="block-no-chip">B{{ r.block_no }}</span>
+              <span v-else class="muted">—</span>
+            </td>
             <td>{{ recordLine(r) }}</td>
             <td class="num">{{ r.session_code }}</td>
             <td>{{ shortTime(r.decoded_at) }}</td>

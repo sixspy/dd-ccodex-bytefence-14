@@ -82,7 +82,7 @@ def seed_all(conn) -> None:
     for sess in _load("decode_sessions.json"):
         conn.execute(
             """
-            INSERT INTO decode_sessions (session_code, label, operator_name, opened_at, closed_at, status)
+            INSERT OR IGNORE INTO decode_sessions (session_code, label, operator_name, opened_at, closed_at, status)
             VALUES (?, ?, ?, ?, ?, ?)
             """,
             (
@@ -174,3 +174,9 @@ def seed_all(conn) -> None:
         """,
         ("DEC-2508A", "seed-bad-magic", "魔数不是 BF02", now_text(), 8),
     )
+
+    # 切口 14：预置 SMP-WAL-RESUME-14 的“半截解码日志 + 末确认块已知”现场。
+    # 仅当该会话尚无 WAL 状态时布置；随后 bootstrap 的启动自恢复会执行甲口径恢复。
+    from backend.bytefence.persist.decode_journal_wal import seed_canonical_wal14
+
+    seed_canonical_wal14(conn)

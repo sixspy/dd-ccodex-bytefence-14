@@ -10,7 +10,8 @@ export function buildCutBody(cut, sessionCode, streamId) {
     return base;
   }
   if (cut === 14) {
-    return { session_code: sessionCode, last_block: 3 };
+    // 切口 14 由 shell  reroute 到 JournalResumePanel；这里仅保留会话级兜底体。
+    return { session_code: sessionCode, last_block: 0 };
   }
   if (cut === 2) {
     return { session_code: sessionCode, hex_body: "42414430" };
